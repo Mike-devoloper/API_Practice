@@ -1,4 +1,4 @@
-import { Get, Injectable } from '@nestjs/common';
+import { Get, Injectable, Post } from '@nestjs/common';
 
 @Injectable()
 export class DogService {
@@ -12,8 +12,13 @@ export class DogService {
         return "Woof Woof I am Rex"
     }
 
-    @Get("getInfo/:id")
+    @Get()
     getInfo(): string {
         return "Woof My name is Rex and I am 22 years old"
+    }
+
+    @Post("edit")
+    edit(): string {
+        return "Successfully modified"
     }
 }
